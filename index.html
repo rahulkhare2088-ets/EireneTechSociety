@@ -38,6 +38,66 @@
         footer .flex .space-x-6 a {
           margin: 3px 0;
         }
+        .ets-simple-banner {
+    margin-top: 22px;
+    padding: 12px 20px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .ets-simple-banner .banner-label {
+    opacity: 0.85;
+    font-weight: 500;
+  }
+
+  .ets-simple-banner a {
+    text-decoration: none;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .ets-simple-banner a.en-link {
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+  }
+
+  .ets-simple-banner a.en-link:hover {
+    background: rgba(56, 189, 248, 0.22);
+  }
+
+  .ets-simple-banner a.hi-link {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.12);
+  }
+
+  .ets-simple-banner a.hi-link:hover {
+    background: rgba(251, 191, 36, 0.22);
+  }
+
+  .ets-simple-banner .divider {
+    opacity: 0.35;
+  }
+
+  @media (max-width: 600px) {
+    .ets-simple-banner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .ets-simple-banner .divider {
+      display: none;
+    }
+  }
     </style> 
 </head> 
 <body class="bg-slate-50 text-slate-800 font-sans antialiased"> 
@@ -75,6 +135,12 @@
             <p class="mt-4 text-lg text-slate-400 max-w-2xl mx-auto"> 
                 An industrial-grade ecosystem featuring an Authorization Server, robust API Gateway, and resilient processing cores designed to scale your business logistics seamlessly. 
             </p> 
+            <div class="ets-simple-banner">
+                  <span class="banner-label">Not a developer?</span>
+                  <a href="simple-guide.html" class="en-link">Understand ETS in Simple Words →</a>
+                  <span class="divider">|</span>
+                  <a href="simple-guide.html?lang=hi" class="hi-link">ETS आसान शब्दों में (हिंदी) →</a>
+            </div>
             <div class="mt-8 flex flex-wrap justify-center gap-4"> 
                 <a href="https://www.postman.com/eirene-tech-society-2088/ets-public/documentation/bu73jqs/order-fulfillment-processor-engine" target="_blank" class="bg-slate-100 text-slate-900 font-bold px-6 py-3 rounded-lg shadow-lg hover:bg-white transition flex items-center gap-2"> 
                     <i class="fa-solid fa-code"></i> ETS Postman Collection 
