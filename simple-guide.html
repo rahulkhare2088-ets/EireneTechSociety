@@ -425,7 +425,7 @@
   }
 
   function copyPortalLink() {
-    const mainUrl = window.location.origin + '/index.html';
+    const mainUrl = window.location.origin;
     navigator.clipboard.writeText(mainUrl).then(() => {
       const btn = document.getElementById('copy-btn');
       btn.innerText = '✅ Link Copied! Send to Developer';
