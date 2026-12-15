@@ -64,3 +64,17 @@ For Sponsorship please email at - ticket@eirenetechsociety.in
 [Developer Guide](https://www.eirenetechsociety.in/DeveloperGuide.html)
 
 [Developer Partner](https://www.eirenetechsociety.in/DeveloperPartner.html)
+
+[ETS in Simple Words | ETS आसान शब्दों में (हिंदी)](https://www.eirenetechsociety.in/simple-guide.html)
+
+[ETS Platform Statistics](https://www.eirenetechsociety.in/ets-platform-stats.html)
+
+[ETS Platform Security Reports](https://www.eirenetechsociety.in/SecurityReport.html)
+
+[ETS Terms of Service](https://www.eirenetechsociety.in/TermsOfService.html)
+
+[ETS Postman Collection](https://www.postman.com/eirene-tech-society-2088/ets-public?sideView=agentMode)
+
+[ETS Rapid API Listing](https://rapidapi.com/eirene-tech-society-eirene-tech-society-default/api/order-fulfillment-processor-engine)
+
+[ETS Swagger Catalog](https://portal.swaggerhub.com/apis/eirenetechsociety/order-fulfillment-processor-engine/1.0.0?source=catalog)
