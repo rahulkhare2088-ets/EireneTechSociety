@@ -1,4 +1,4 @@
-**Introducing Phase 1: Closed Source - Free Public API Tier**
+**Introducing Phase 1: Closed Source - Free Public API Tier** - [ETS in Simple Words | ETS आसान शब्दों में (हिंदी)](https://www.eirenetechsociety.in/simple-guide.html)
 
 A High-Performance Order Fulfillment Processor Engine, An industrial-grade ecosystem featuring an Authorization Server, robust API Gateway, and resilient processing cores designed to scale your business logistics seamlessly. 
 
@@ -64,8 +64,6 @@ For Sponsorship please email at - ticket@eirenetechsociety.in
 [Developer Guide](https://www.eirenetechsociety.in/DeveloperGuide.html)
 
 [Developer Partner](https://www.eirenetechsociety.in/DeveloperPartner.html)
-
-[ETS in Simple Words | ETS आसान शब्दों में (हिंदी)](https://www.eirenetechsociety.in/simple-guide.html)
 
 [ETS Platform Statistics](https://www.eirenetechsociety.in/ets-platform-stats.html)
 
