@@ -1,4 +1,4 @@
-**Introducing Phase 1: Closed Source - Complimentary Developer Access** - [ETS in Simple Words | ETS आसान शब्दों में (हिंदी)](https://www.eirenetechsociety.in/simple-guide.html)
+**Introducing Phase 1: Closed Source - Complimentary Developer Access API** - [ETS in Simple Words | ETS आसान शब्दों में (हिंदी)](https://www.eirenetechsociety.in/simple-guide.html)
 
 A High-Performance Order Fulfillment Processor Engine, An industrial-grade ecosystem featuring an Authorization Server, robust API Gateway, and resilient processing cores designed to scale your business logistics seamlessly. 
 
@@ -30,7 +30,7 @@ If satisfied and interested, go ahead to use this API collection for further dev
 
 **What's included - Pre Early Access Release**
 
-Phase 1 beta early access release (Closed Source - Complimentary Developer Access) constitute Order Fulfillment Processor Engine API collection. 
+Phase 1 beta early access release (Closed Source - Complimentary Developer Access API) constitute Order Fulfillment Processor Engine API collection. 
 The hosted API endpoints are 100% Free for public use, sustained entirely via developer sponsorships and crowdfunding.
 
 **What's excluded - Post Early Access Release**
