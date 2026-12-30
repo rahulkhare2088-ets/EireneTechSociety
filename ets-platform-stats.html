@@ -243,6 +243,23 @@
             </div>
         </div>
 
+		<section id="ets-live-status" style="font-family: system-ui, -apple-system, sans-serif; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; max-width: 680px; background: #ffffff; color: #0f172a;"> 
+		      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;"> 
+		        <div> 
+		          <h3 style="margin: 0; font-size: 16px; font-weight: 600;">Live Spring Boot Service Health</h3> 
+		          <p style="margin: 2px 0 0; font-size: 12px; color: #475569;">Hosted on 24/7 Render Compute Instances • Zero Cold Starts</p> 
+		        </div> 
+		        <button id="ets-refresh-btn" type="button" style="font-size: 12px; padding: 5px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; cursor: pointer;"> 
+		          Refresh 
+		        </button> 
+		      </div> 
+		      <div id="ets-service-list" style="display: flex; flex-direction: column; gap: 8px;"></div> 
+		      <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid #f1f5f9; font-size: 11px; color: #64748b; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;"> 
+		        <span>Verified via Spring Boot Actuator (<code>/actuator/health</code>)</span> 
+		        <a href="/ets-platform-stats.html" style="color: #2563eb; text-decoration: none;">View Paid Compute Receipts →</a> 
+		      </div> 
+        </section>
+
         <div class="card">
             <h2 class="card-title">ETS Platform Summary</h2>
             <div style="text-align: center;">
@@ -408,5 +425,89 @@
             <p>© 2026 Eirene Tech Society. Updated - Dec 16, 2026</p>
         </div>
     </div>
+
+<script> 
+        (function () { 
+          const services = [ 
+            { 
+              name: "Spring API Gateway Proxy", 
+              url: "https://portal.eirenetechsociety.in" 
+            }, 
+            { 
+              name: "OAuth2 / JWT Auth Server", 
+              url: "https://portal.eirenetechsociety.in/auth/actuator/health" 
+            }, 
+            { 
+              name: "Order Fulfillment Processor Engine", 
+              url: "https://portal.eirenetechsociety.in/op/actuator/health" 
+            } 
+          ]; 
+          const listEl = document.getElementById("ets-service-list"); 
+          const refreshBtn = document.getElementById("ets-refresh-btn"); 
+          async function checkService(service) { 
+            const start = performance.now(); 
+            const controller = new AbortController(); 
+            const timeoutId = setTimeout(() => controller.abort(), 8000); 
+            try { 
+              const res = await fetch(service.url, { 
+                method: "GET", 
+                mode: "cors", 
+                cache: "no-store", 
+                signal: controller.signal 
+              }); 
+              clearTimeout(timeoutId); 
+              const latency = Math.round(performance.now() - start); 
+              if (!res.ok) { 
+                return { state: "DEGRADED", label: `HTTP ${res.status}`, latency, ok: false }; 
+              } 
+              const data = await res.json(); 
+              const isUp = data && data.status === "UP"; 
+              return { 
+                state: isUp ? "UP" : (data.status || "UNKNOWN"), 
+                label: isUp ? `UP (${latency} ms)` : `${data.status} (${latency} ms)`, 
+                latency, 
+                ok: isUp 
+              }; 
+            } catch (err) { 
+              clearTimeout(timeoutId); 
+              return { 
+                state: "UNREACHABLE", 
+                label: err.name === "AbortError" ? "TIMEOUT" : "OFFLINE / CORS", 
+                latency: null, 
+                ok: false 
+              }; 
+            } 
+          } 
+          async function renderStatuses() { 
+            refreshBtn.disabled = true; 
+            listEl.innerHTML = services.map(s => ` 
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #f8fafc; border-radius: 6px; font-size: 13px;"> 
+                <a href="${s.url}" target="_blank" rel="noopener" style="color: #1e293b; text-decoration: none; font-weight: 500;">${s.name}</a> 
+                <span style="font-size: 12px; color: #64748b;">Checking...</span> 
+              </div> 
+            `).join(""); 
+            const results = await Promise.all(services.map(async s => ({ 
+              service: s, 
+              status: await checkService(s) 
+            }))); 
+            listEl.innerHTML = results.map(({ service, status }) => { 
+              const badgeBg = status.ok ? "#dcfce7" : "#fee2e2"; 
+              const badgeColor = status.ok ? "#166534" : "#991b1b"; 
+              return ` 
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #f8fafc; border-radius: 6px; font-size: 13px;"> 
+                  <a href="${service.url}" target="_blank" rel="noopener" style="color: #1e293b; text-decoration: none; font-weight: 500;">${service.name}</a> 
+                  <span style="font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: ${badgeBg}; color: ${badgeColor};"> 
+                    ● ${status.label} 
+                  </span> 
+                </div> 
+              `; 
+            }).join(""); 
+            refreshBtn.disabled = false; 
+          } 
+          refreshBtn.addEventListener("click", renderStatuses); 
+          renderStatuses(); 
+        })(); 
+</script>
+	
 </body>
 </html>
