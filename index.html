@@ -98,7 +98,147 @@
       display: none;
     }
   }
+
+        :root {
+  --ets-bg: #0b0f19;
+  --ets-card-bg: #111827;
+  --ets-border: #1f2937;
+  --ets-text-primary: #f9fafb;
+  --ets-text-secondary: #9ca3af;
+  --ets-accent: #38bdf8;
+}
+
+.ets-faq-section {
+  background-color: var(--ets-bg);
+  color: var(--ets-text-primary);
+  padding: 4rem 1.5rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.ets-faq-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.ets-faq-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.ets-faq-subtitle {
+  color: var(--ets-text-secondary);
+  text-align: center;
+  margin-bottom: 2.5rem;
+  font-size: 1rem;
+}
+
+.ets-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ets-faq-item {
+  background-color: var(--ets-card-bg);
+  border: 1px solid var(--ets-border);
+  border-radius: 0.75rem;
+  transition: border-color 0.2s ease;
+}
+
+.ets-faq-item[open] {
+  border-color: var(--ets-accent);
+}
+
+.ets-faq-question {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.25rem 1.5rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ets-faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.ets-faq-question::after {
+  content: "+";
+  font-size: 1.4rem;
+  color: var(--ets-accent);
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.ets-faq-item[open] .ets-faq-question::after {
+  content: "−";
+}
+
+.ets-faq-answer {
+  padding: 0 1.5rem 1.25rem;
+  color: var(--ets-text-secondary);
+  line-height: 1.65;
+  font-size: 0.975rem;
+}
+
+.ets-faq-answer p {
+  margin: 0;
+}
+
+.ets-faq-answer code {
+  background-color: rgba(56, 189, 248, 0.12);
+  color: var(--ets-accent);
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+}
+
+.ets-faq-answer a {
+  color: var(--ets-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+        
     </style> 
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does Eirene Tech Society have cold starts or sleeping servers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. All three core Spring Boot services (Auth Server, API Gateway, and Order Fulfillment Processor) run on paid Render compute instances with 24/7 uptime and zero cold starts, funded transparently and verified with public billing receipts on the ETS Platform Statistics page."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is Eirene Tech Society described as free if the servers are paid?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Developer API access is 100% free during Phase 1 to encourage early adoption and community ownership. Behind the scenes, infrastructure bills are paid out-of-pocket by the founder where 24/7 uptime is required (such as Render compute), while vendor free tiers are only used where current traffic does not require paid scaling."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where can I check Eirene Tech Society's live uptime status?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You can check real-time service health via the live Spring Boot Actuator /actuator/health endpoints, inspect paid compute receipts on the ETS Platform Statistics page (https://eirenetechsociety.in), or view upstream vendor dashboards for Render, Neon, Vercel, AWS SQS, and Cloudflare."
+        }
+      }
+    ]
+  }
+  </script>
+    
 </head> 
 <body class="bg-slate-50 text-slate-800 font-sans antialiased"> 
     <!-- Header Navigation --> 
@@ -315,6 +455,7 @@
         </div> 
     </section> 
 
+    <!-- Actuator Status --> 
     <section id="ets-live-status" style="font-family: system-ui, -apple-system, sans-serif; padding: 16px; max-width: 56rem; background: #ffffff; color: #0f172a;margin-left: auto;
     margin-right: auto;padding-bottom: 4rem;"> 
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;"> 
@@ -332,6 +473,49 @@
         <a href="/ets-platform-stats.html" style="color: #2563eb; text-decoration: none;">View Paid Compute Receipts →</a> 
       </div> 
     </section> 
+    
+    <!-- FAQ --> 
+    <section id="faq" class="ets-faq-section" aria-labelledby="faq-heading">
+      <div class="ets-faq-container">
+        <h2 id="faq-heading" class="ets-faq-title">Frequently Asked Questions</h2>
+        <p class="ets-faq-subtitle">Transparency on infrastructure, uptime, and Phase 1 developer access.</p>
+    
+        <div class="ets-faq-list">
+          <details class="ets-faq-item" open>
+            <summary class="ets-faq-question">
+              Does Eirene Tech Society have cold starts or sleeping servers?
+            </summary>
+            <div class="ets-faq-answer">
+              <p>
+                No. All three core Spring Boot services (Auth Server, API Gateway, and Order Fulfillment Processor) run on paid Render compute instances with 24/7 uptime and zero cold starts, funded transparently and verified with public billing receipts on the ETS Platform Statistics page.
+              </p>
+            </div>
+          </details>
+    
+          <details class="ets-faq-item">
+            <summary class="ets-faq-question">
+              Why is Eirene Tech Society described as free if the servers are paid?
+            </summary>
+            <div class="ets-faq-answer">
+              <p>
+                Developer API access is 100% free during Phase 1 to encourage early adoption and community ownership. Behind the scenes, infrastructure bills are paid out-of-pocket by the founder where 24/7 uptime is required (such as Render compute), while vendor free tiers are only used where current traffic does not require paid scaling.
+              </p>
+            </div>
+          </details>
+    
+          <details class="ets-faq-item">
+            <summary class="ets-faq-question">
+              Where can I check Eirene Tech Society's live uptime status?
+            </summary>
+            <div class="ets-faq-answer">
+              <p>
+                You can check real-time service health via the live Spring Boot Actuator <code>/actuator/health</code> endpoints, inspect paid compute receipts on the <a href="https://eirenetechsociety.in">ETS Platform Statistics page</a>, or view upstream vendor dashboards for Render, Neon, Vercel, AWS SQS, and Cloudflare.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
     
     <!-- Footer --> 
     <footer class="bg-slate-900 text-slate-400 py-16 border-t border-slate-800 text-sm"> 
