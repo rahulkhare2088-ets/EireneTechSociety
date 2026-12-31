@@ -315,7 +315,8 @@
         </div> 
     </section> 
 
-    <section id="ets-live-status" style="font-family: system-ui, -apple-system, sans-serif; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; max-width: 680px; background: #ffffff; color: #0f172a;"> 
+    <section id="ets-live-status" style="font-family: system-ui, -apple-system, sans-serif; padding: 16px; max-width: 56rem; background: #ffffff; color: #0f172a;margin-left: auto;
+    margin-right: auto"> 
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;"> 
         <div> 
           <h3 style="margin: 0; font-size: 16px; font-weight: 600;">Live Spring Boot Service Health</h3> 
@@ -445,7 +446,7 @@
               return ` 
                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #f8fafc; border-radius: 6px; font-size: 13px;"> 
                   <a href="${service.url}" target="_blank" rel="noopener" style="color: #1e293b; text-decoration: none; font-weight: 500;">${service.name}</a> 
-                  <span style="font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: ${badgeBg}; color: ${badgeColor};"> 
+                  <span style="font-size: 12px; font-weight: 600; padding: 2px 8px; background: ${badgeBg}; color: ${badgeColor};"> 
                     ● ${status.label} 
                   </span> 
                 </div> 
