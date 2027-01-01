@@ -207,37 +207,87 @@
     </style> 
 
 <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Does Eirene Tech Society have cold starts or sleeping servers?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. All three core Spring Boot services (Auth Server, API Gateway, and Order Fulfillment Processor) run on paid Render compute instances with 24/7 uptime and zero cold starts, funded transparently and verified with public billing receipts on the ETS Platform Statistics page."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why is Eirene Tech Society described as free if the servers are paid?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Developer API access is 100% free during Phase 1 to encourage early adoption and community ownership. Behind the scenes, infrastructure bills are paid out-of-pocket by the founder where 24/7 uptime is required (such as Render compute), while vendor free tiers are only used where current traffic does not require paid scaling."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Where can I check Eirene Tech Society's live uptime status?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "You can check real-time service health via the live Spring Boot Actuator /actuator/health endpoints, inspect paid compute receipts on the ETS Platform Statistics page (https://www.eirenetechsociety.in/ets-platform-stats.html), or view upstream vendor dashboards for Render, Neon, Vercel, AWS SQS, and Cloudflare."
-        }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://eirenetechsociety.in",
+      "url": "https://eirenetechsociety.in",
+      "name": "Eirene Tech Society",
+      "alternateName": "ETS",
+      "description": "A Tech Community created by an independent software developer. We believe in building public utilities transparently.",
+      "publisher": {
+        "@id": "https://eirenetechsociety.in"
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://eirenetechsociety.in",
+      "name": "Eirene Tech Society",
+      "url": "https://eirenetechsociety.in",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.eirenetechsociety.in/ets_logo_mini.jpg"
+      },
+      "sameAs": [
+        "https://github.com/rahulkhare2088-ets/EireneTechSociety",
+        "https://www.linkedin.com/company/eirenetechsociety",
+        "https://www.facebook.com/eirenetechsociety"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://eirenetechsociety.in",
+      "name": "ETS Order Fulfillment Processor Engine",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web, Cloud API (REST)",
+      "description": "Free public developer API tier and distributed Spring Boot order fulfillment engine running with 24/7 uptime and zero cold starts.",
+      "url": "https://eirenetechsociety.in",
+      "author": {
+        "@id": "https://eirenetechsociety.in"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org",
+        "description": "Phase 1 Free Developer API Access"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://eirenetechsociety.in",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Eirene Tech Society have cold starts or sleeping servers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All three core Spring Boot services (Auth Server, API Gateway, and Order Fulfillment Processor) run on paid Render compute instances with 24/7 uptime and zero cold starts, funded transparently and verified with public billing receipts on the ETS Platform Statistics page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is Eirene Tech Society described as free if the servers are paid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Developer API access is 100% free during Phase 1 to encourage early adoption and community ownership. Behind the scenes, infrastructure bills are paid out-of-pocket by the founder where 24/7 uptime is required (such as Render compute), while vendor free tiers are only used where current traffic does not require paid scaling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I check Eirene Tech Society's live uptime status?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can check real-time service health via the live Spring Boot Actuator /actuator/health endpoints, inspect paid compute receipts on the ETS Platform Statistics page (https://www.eirenetechsociety.in/ets-platform-stats.html), or view upstream vendor dashboards for Render, Neon, Vercel, AWS SQS, and Cloudflare."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
     
 </head> 
 <body class="bg-slate-50 text-slate-800 font-sans antialiased"> 
